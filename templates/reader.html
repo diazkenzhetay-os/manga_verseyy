@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ manga.title }} — глава {{ chapter }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header><h1><a href="/">MangaVerse</a></h1></header>
+<div class="reader">
+    <h2>{{ manga.title }}</h2>
+    <h3>Глава {{ chapter }} — {{ chapter_title }}</h3>
+    <div class="reader-buttons">
+        <a href="/manga/{{ manga.id }}"><button>К списку глав</button></a>
+        {% if chapter > 1 %}
+        <a href="/reader/{{ manga.id }}/{{ chapter - 1 }}"><button>Предыдущая</button></a>
+        {% endif %}
+        {% if chapter < manga.chapters|length %}
+        <a href="/reader/{{ manga.id }}/{{ chapter + 1 }}"><button>Следующая</button></a>
+        {% endif %}
+    </div>
+    <div class="chapter-box"><p>{{ chapter_text }}</p></div>
+</div>
+</body>
+</html>

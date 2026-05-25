@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ manga.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header><h1><a href="/">MangaVerse</a></h1></header>
+<div class="manga-page">
+    <img src="{{ url_for('static', filename='images/' + manga.cover) }}" alt="{{ manga.title }}">
+    <div class="manga-info">
+        <h2>{{ manga.title }}</h2>
+        <p><b>Жанр:</b> {{ manga.genre }}</p>
+        <p>{{ manga.description }}</p>
+        <h3>Список глав</h3>
+        {% for chapter_num, chapter in manga.chapters.items() %}
+        <a href="/reader/{{ manga.id }}/{{ chapter_num }}">
+            <button class="chapter-btn">Глава {{ chapter_num }} — {{ chapter.title }}</button>
+        </a>
+        {% endfor %}
+        <a href="/"><button class="second-btn">Назад</button></a>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>MangaVerse</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+    <h1>MangaVerse</h1>
+    <input id="search" type="text" placeholder="Поиск манги...">
+</header>
+<section class="hero">
+    <h2>Читайте мангу и манхву онлайн</h2>
+    <p>30 тайтлов, отдельные страницы, разные главы и удобный ридер</p>
+</section>
+<div class="container">
+    {% for manga in mangas %}
+    <div class="card">
+        <img src="{{ url_for('static', filename='images/' + manga.cover) }}" alt="{{ manga.title }}">
+        <div class="card-content">
+            <h2>{{ manga.title }}</h2>
+            <p>{{ manga.genre }}</p>
+            <a href="/manga/{{ manga.id }}"><button>Подробнее</button></a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+<script>
+const search = document.getElementById("search");
+const cards = document.querySelectorAll(".card");
+search.addEventListener("input", function () {
+    const text = search.value.toLowerCase();
+    cards.forEach(card => {
+        const title = card.querySelector("h2").textContent.toLowerCase();
+        card.style.display = title.includes(text) ? "block" : "none";
+    });
+});
+</script>
+</body>
+</html>
